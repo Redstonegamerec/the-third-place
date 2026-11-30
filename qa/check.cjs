@@ -23,6 +23,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
    await page.evaluate(()=>document.fonts.ready);
    await page.locator('footer').scrollIntoViewIfNeeded();
    await fits(path+' '+width);
+   assert.equal(await page.locator('[data-year]').innerText(),String(new Date().getFullYear()));
    titles.add(await page.title());
    descriptions.add(await page.locator('meta[name=description]').getAttribute('content'));
    if(width<800){
@@ -128,7 +129,8 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
   const hero=page.locator('.home-photo img');
   await hero.evaluate(img=>img.decode());
   assert((await hero.evaluate(img=>img.currentSrc)).includes(width<600?'home-mobile':'home-wide'));
-  for(const action of [page.locator('.home-meta a'),page.locator('header .button')]) {
+  assert((await hero.boundingBox()).y < 812);
+  for(const action of [page.locator('header .brand'),page.locator('.home-meta a'),page.locator('header .button')]) {
    const box=await action.boundingBox();assert(box && box.y>=0 && box.y+box.height<=812);
   }
   const favicon=await page.request.get(await page.locator('link[rel=icon]').getAttribute('href').then(href=>url(href)));
@@ -136,6 +138,20 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
   await page.goto(url('/menu/'));
   assert(await page.locator('.rows li').evaluateAll(rows=>rows.every(row=>row.firstElementChild.getBoundingClientRect().right<=row.lastElementChild.getBoundingClientRect().left)));
  }
+ const touch=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
+ const mobile=await touch.newPage();await mobile.goto(url('/'));
+ for(const expected of ['true','false']){
+  await mobile.locator('.toggle').tap();
+  assert.equal(await mobile.locator('.toggle').getAttribute('aria-expanded'),expected);
+ }
+ await mobile.locator('.home-meta a').tap();
+ await mobile.locator('.index a[href="#bakery"]').tap();
+ const heading=await mobile.locator('#bakery h2').boundingBox();
+ const index=await mobile.locator('.index').boundingBox();
+ assert(heading.y>=index.y+index.height);
+ await mobile.goto(url('/privacy/'));
+ assert.match(await mobile.locator('main').innerText(),/IndexedDB/);
+ await touch.close();
  const keyboardPage=await context.newPage();await keyboardPage.goto(url('/'));await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Skip to content');await keyboardPage.keyboard.press('Enter');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.id),'main');
  await keyboardPage.setViewportSize({width:320,height:800});await keyboardPage.goto(url('/'));await keyboardPage.locator('.toggle').focus();await keyboardPage.keyboard.press('Enter');await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Home');
  for(const width of [390,1440]){await page.setViewportSize({width,height:940});await page.goto(url('/'));await page.screenshot({path:'/private/tmp/third-place-'+width+'.png'});}

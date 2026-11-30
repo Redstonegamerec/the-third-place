@@ -12,3 +12,5 @@ Each image is served locally in three WebP widths under the [Unsplash License](h
 Instrument Serif regular and italic and DM Sans regular are served locally from Google Fonts distributions. The accompanying SIL Open Font License notices are in `dist/assets/`.
 
 The redesigned homepage uses two art-directed crops of the shared-table photograph. The landscape crop retains the foreground coffee service and communal tables. The portrait crop keeps the foreground cups and window seating together.
+
+The homepage refinement uses a wide interior crop and a separate landscape mobile crop that keeps the window seats in context. The smaller coffee-service image comes from the window-table photograph, and the shared-seat detail comes from the communal-table photograph.
