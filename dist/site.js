@@ -13,3 +13,16 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(min-width: 800px)').addEventListener('change', closeMenu);
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+// Apply motion only as a section enters view. Its content is readable without JS.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('section-enter');
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('.category, .split, .roompromo').forEach(section => observer.observe(section));
+}

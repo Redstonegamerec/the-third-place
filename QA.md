@@ -24,3 +24,7 @@ Tested in headless desktop Chrome against the included local HTTP server. The br
 - Checked unique titles and descriptions, local asset responses and browser errors. The local missing URL returned HTTP 404 with the branded page. The expected missing-document response is excluded from the console-error count.
 
 No physical-device, Safari, Firefox or screen-reader run was performed. Hosted response status is separate from the local-server checks above.
+
+## Expanded menu and motion
+
+Verified 27 menu items across five linked sections in Chrome. The menu heading used its entrance animation with standard motion enabled and had no animation under the reduced-motion setting. Following the Bakery link reached its section and triggered the section entrance with motion enabled. The full layout, navigation and booking checks passed again.

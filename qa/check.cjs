@@ -107,6 +107,18 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  assert.equal(await page.locator('#seat').inputValue(),'quiet');
  await page.goto(url('/workroom/'));await page.getByRole('link',{name:'Book a shared seat'}).click();
  assert.equal(await page.locator('#seat').inputValue(),'shared');
+ await page.goto(url('/menu/'));
+ assert.equal(await page.locator('.category').count(),5);
+ assert.equal(await page.locator('.category .rows li').count(),27);
+ for(const motion of ['no-preference','reduce']) {
+  await page.emulateMedia({reducedMotion:motion});
+  await page.reload();
+  const animation=await page.locator('.pagehead').evaluate(el=>getComputedStyle(el).animationName);
+  assert.equal(animation,motion==='reduce'?'none':'settle-in');
+  await page.locator('.index a[href="#bakery"]').click();
+  assert(await page.locator('#bakery').isVisible());
+  if (motion==='no-preference') await page.locator('#bakery.section-enter').waitFor();
+ }
  const keyboardPage=await context.newPage();await keyboardPage.goto(url('/'));await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Skip to content');await keyboardPage.keyboard.press('Enter');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.id),'main');
  await keyboardPage.setViewportSize({width:320,height:800});await keyboardPage.goto(url('/'));await keyboardPage.locator('.toggle').focus();await keyboardPage.keyboard.press('Enter');await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Home');
  for(const width of [390,1440]){await page.setViewportSize({width,height:940});await page.goto(url('/'));await page.screenshot({path:'/private/tmp/third-place-'+width+'.png'});}
