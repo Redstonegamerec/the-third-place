@@ -15,7 +15,7 @@ Open http://127.0.0.1:4173/menu/. With both Supabase environment variables unset
 
 ## Supabase preview
 
-1. Use a Supabase project separate from production. Apply `supabase/migrations/202611300001_menu.sql` with the Supabase CLI or Dashboard SQL Editor. The migration runs in one transaction.
+1. Use a Supabase project separate from production. Apply `supabase/migrations/20261130104008_the_third_place_menu.sql` with the Supabase CLI or Dashboard SQL Editor. The migration runs in one transaction.
 2. Create the owner's account in Supabase Auth. In the SQL Editor, add the owner's existing Auth user UUID to `public.menu_owners (user_id)`. Manage owner membership through the Dashboard. Public visitors and ordinary authenticated users have no write access.
 3. Add categories and menu items in the Dashboard. Store prices in integer paise, so ₹180 is 18000. Set the order starting at zero and publish a category for its published items to be visible. Use nullable item pricing for items sold in sizes and add published variants with their own price and availability. Choose a signature item by setting its `featured` flag. At most one item can be featured.
 4. Upload approved compressed photographs to the private `menu-photos` bucket. Use a simple filename such as `flat-white.webp` and enter that filename and descriptive alt text on the item. The public menu requests a 10-minute signed URL for a published image. Previously issued links remain valid until expiry.

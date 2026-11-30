@@ -56,3 +56,9 @@ Chrome passed 40 page-and-width combinations across 320, 375, 390, 768 and 1440 
 Ran the migration in an isolated PostgreSQL runtime using Supabase-shaped Auth and Storage tables. An owner changed an item's price and order and marked it sold out in the editor. A separate signed-out browser displayed the updated price and sold-out state. Verified long names, missing photos, size prices, variant availability and draft visibility. The anonymous API update was denied. Database checks also denied non-owner writes and hid draft categories, items, variants and photos. Publishing a draft in the editor made it visible after the guest refreshed.
 
 This integration test used a local HTTP adapter over PostgreSQL. Hosted Supabase Auth, PostgREST, Storage and the Vercel deployment still need account access and live verification.
+
+## Hosted preview
+
+Applied the menu migration to the previously empty Supabase project assigned to Preview and loaded the 27 sample menu items. The Vercel `preview` branch uses that project's URL and publishable key. The browser rendered all 27 hosted rows and labeled them as demo content. A temporary SQL update marked Cortado sold out. The customer page reflected the change after refresh, and its label cleared after availability was restored.
+
+Hosted SQL tests verified that public and non-owner roles cannot see a draft or change menu prices. The owner sign-in form is available. Live owner login and editor writes still need an allow-listed Supabase Auth user. The owner lookup table is intentionally staff-managed and has no client data grants or RLS policies.
