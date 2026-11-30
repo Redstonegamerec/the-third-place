@@ -6,12 +6,22 @@ create table public.menu_owners (
 alter table public.menu_owners enable row level security;
 revoke all on public.menu_owners from anon, authenticated;
 
-create function public.is_menu_owner() returns boolean
+create schema menu_private;
+revoke all on schema menu_private from public, anon, authenticated;
+grant usage on schema menu_private to authenticated;
+
+create function menu_private.is_menu_owner() returns boolean
 language sql stable security definer set search_path = ''
 as $$
   select exists (select 1 from public.menu_owners where user_id = auth.uid())
 $$;
-revoke all on function public.is_menu_owner() from public;
+revoke all on function menu_private.is_menu_owner() from public, anon, authenticated;
+grant execute on function menu_private.is_menu_owner() to authenticated;
+
+create function public.is_menu_owner() returns boolean
+language sql stable security invoker set search_path = ''
+as $$ select menu_private.is_menu_owner() $$;
+revoke all on function public.is_menu_owner() from public, anon, authenticated;
 grant execute on function public.is_menu_owner() to authenticated;
 
 create table public.menu_categories (
@@ -73,11 +83,11 @@ create policy variants_public on public.menu_variants for select to anon, authen
   ));
 
 create policy categories_owner on public.menu_categories for all to authenticated
-  using ((select public.is_menu_owner())) with check ((select public.is_menu_owner()));
+  using ((select menu_private.is_menu_owner())) with check ((select menu_private.is_menu_owner()));
 create policy items_owner on public.menu_items for all to authenticated
-  using ((select public.is_menu_owner())) with check ((select public.is_menu_owner()));
+  using ((select menu_private.is_menu_owner())) with check ((select menu_private.is_menu_owner()));
 create policy variants_owner on public.menu_variants for all to authenticated
-  using ((select public.is_menu_owner())) with check ((select public.is_menu_owner()));
+  using ((select menu_private.is_menu_owner())) with check ((select menu_private.is_menu_owner()));
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('menu-photos', 'menu-photos', false, 5242880, array['image/webp','image/avif','image/jpeg','image/png']);
@@ -89,7 +99,7 @@ create policy menu_photo_published on storage.objects for select to anon, authen
     where item.image_path = objects.name and item.published and category.published
   ));
 create policy menu_photo_owner on storage.objects for all to authenticated
-  using (bucket_id = 'menu-photos' and (select public.is_menu_owner()))
-  with check (bucket_id = 'menu-photos' and (select public.is_menu_owner()));
+  using (bucket_id = 'menu-photos' and (select menu_private.is_menu_owner()))
+  with check (bucket_id = 'menu-photos' and (select menu_private.is_menu_owner()));
 
 commit;

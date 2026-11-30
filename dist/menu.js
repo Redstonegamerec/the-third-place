@@ -55,6 +55,15 @@ function signature(item) {
       img.src = url;
       frame.append(img);
     }).catch(() => {});
+  } else if (settings.preview && item.name === 'House flat white') {
+    const img = document.createElement('img');
+    img.src = '/assets/flat-white-960.webp';
+    img.srcset = '/assets/flat-white-480.webp 480w, /assets/flat-white-960.webp 960w';
+    img.sizes = '(min-width: 800px) 31vw, 100vw';
+    img.width = 960;
+    img.height = 720;
+    img.alt = 'Silky milk poured into a cup of espresso';
+    feature.append(img);
   }
   return feature;
 }
@@ -80,7 +89,9 @@ async function loadMenu() {
     section.append(element('h2', category.name), rows);
     menu.append(section);
   }
-  note.textContent = items.length ? '' : 'The published menu is being prepared.';
+  note.textContent = items.length
+    ? (settings.preview ? 'Demo menu · Items and prices for preview' : '')
+    : 'The published menu is being prepared.';
   dock.hidden = !selector.options.length;
 }
 

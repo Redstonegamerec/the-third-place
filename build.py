@@ -33,10 +33,11 @@ if supabase_url:
         if role != "anon":
             raise ValueError("Use a publishable or legacy anon key.")
 connected = bool(supabase_url)
+preview = os.environ.get("VERCEL_ENV") == "preview"
 def script_data(id, value):
     safe_json = json.dumps(value).replace("<", chr(92) + "u003c")
     return f'<script id="{id}" type="application/json">{safe_json}</script>'
-menu_settings = script_data("menu-settings", {"url": supabase_url, "key": supabase_key})
+menu_settings = script_data("menu-settings", {"url": supabase_url, "key": supabase_key, "preview": preview})
 items = {
     "Coffee": [
         ("House flat white", "A double espresso with a short pour of silky milk.", 180),
@@ -94,7 +95,7 @@ def page(path, title, desc, body):
     logo = f'<a class="brand" href="/" aria-label="{cafe_name} home">{cafe_name}<span aria-hidden="true">.</span></a>'
     target = DIST / (path.strip('/')+'/index.html' if path.strip('/') else 'index.html')
     if path=="/404": target=DIST/"404.html"
-    robots = '<meta name="robots" content="noindex">' if path == '/owner/' or not connected else ''
+    robots = '<meta name="robots" content="noindex">' if path == '/owner/' or preview or not connected else ''
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}<title>{title} | {cafe_name}</title><meta name="description" content="{escape(desc)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="mast wrap">{logo}<button class="toggle" aria-controls="navigation" aria-expanded="false">Menu</button><nav id="navigation" aria-label="Main">{links}</nav>{booking_nav}</div></header><main id="main" class="wrap" tabindex="-1">{body}</main><footer><div class="wrap foot">{logo}<span>© <span data-year>{date.today().year}</span> {cafe_name}</span><a href="/visit/">Visit &amp; contact</a><a href="/privacy/">Privacy</a></div></footer></body></html>''')
 hero = photo("cafe", "A cafetière and cups on a wooden table beside a leafy window")
