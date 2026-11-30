@@ -33,10 +33,15 @@ h3 {font-size:clamp(1.18rem,1.65vw,1.7rem);letter-spacing:-.035em}
 .home-meta .button {padding-inline:18px}
 .home-photo,img {display:block;width:100%;height:auto}
 .selection,.room-layout,.bookgrid,.menu-layout,.visit {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,7vw,110px)}
-.selection {max-width:1160px;margin-inline:auto;padding:clamp(40px,6vw,95px) 0;align-items:center}
-.selection figure {max-width:400px}
-.selection h2 {margin-bottom:22px}
-.selection .textlink {margin-top:8px}
+.home-photo {overflow:clip}
+.selection {grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(28px,5vw,90px);padding:clamp(44px,6vw,100px) 0;align-items:center}
+.counter-label {color:var(--muted);margin-bottom:12px}
+.featured-drink {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.featured-drink h2 {font-size:clamp(2.4rem,4.2vw,4.6rem);letter-spacing:-.065em}
+.drink-price {font-size:clamp(1.2rem,1.8vw,1.7rem);color:var(--cherry);font-variant-numeric:tabular-nums}
+.drink-detail {margin:12px 0 26px;font-size:1.1rem;max-width:36ch}
+.selection .rows {border-top:1px solid var(--line);padding-top:18px}
+.selection .textlink {margin-top:6px}
 .rows {list-style:none;padding:0;margin:0}
 .rows li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:16px 0}
 .rows li+li,article+article {border-top:1px solid var(--line)}
@@ -84,9 +89,13 @@ input,select {display:block;width:100%;min-width:0;min-height:48px;padding:9px 1
 footer {background:#eae5dd}
 .foot .brand {margin-right:auto}
 .foot>span {color:var(--muted);font-size:.9rem}
-@keyframes open-panel {from {opacity:.35;transform:translateY(-4px)} to {opacity:1;transform:translateY(0)}}
+@keyframes lift-blind {
+  from {clip-path:inset(100% 0 0)}
+  to {clip-path:inset(0)}
+}
 @media (prefers-reduced-motion:no-preference) {
-  .mast nav.open,#review:has(.review-actions),#notice.confirmed {animation:open-panel 160ms ease-out}
+  html {scroll-behavior:smooth}
+  .work-note figure.revealed {animation:lift-blind 460ms cubic-bezier(.16,.65,.25,1)}
 }
 @media(max-width:799px){
   .wrap {width:calc(100% - 36px)}
@@ -99,8 +108,7 @@ footer {background:#eae5dd}
   .home-meta {font-size:1rem;gap:8px 16px;margin:14px 0 16px}
   .home-meta p {max-width:34ch}
   .selection,.menu-layout,.room-layout,.bookgrid,.visit {grid-template-columns:minmax(0,1fr);gap:24px}
-  .selection figure {width:68%;max-width:350px}
-  .selection h2 {margin-bottom:18px}
+  .selection figure {width:100%}
   .selection .textlink {margin:0}
   .work-note {grid-template-columns:1fr;gap:24px}
   .work-note p {margin:10px 0}
@@ -116,5 +124,5 @@ footer {background:#eae5dd}
 
 @media (max-width:799px) and (min-height:600px) {
   .index {position:sticky;top:0;z-index:1;background:var(--chalk);padding:4px 0;border-bottom:1px solid var(--line)}
-  .category {scroll-margin-top:110px}
+  .category {scroll-margin-top:calc(var(--index-height, 100px) + 10px)}
 }

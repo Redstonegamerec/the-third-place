@@ -118,7 +118,8 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
   await page.setViewportSize({width:375,height:812});
   await page.locator('.toggle').click();
   const animation=await page.locator('#navigation').evaluate(el=>getComputedStyle(el).animationName);
-  assert.equal(animation,motion==='reduce'?'none':'open-panel');
+  assert.equal(animation,'none');
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),motion==='reduce'?'auto':'smooth');
   await page.keyboard.press('Escape');
   await page.locator('.index a[href="#bakery"]').click();
   assert(await page.locator('#bakery').isVisible());
@@ -146,6 +147,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  }
  await mobile.locator('.home-meta a').tap();
  await mobile.locator('.index a[href="#bakery"]').tap();
+ await mobile.waitForFunction(()=>{const heading=document.querySelector('#bakery h2').getBoundingClientRect();return heading.top<innerHeight && heading.top>=document.querySelector('.index').getBoundingClientRect().bottom;});
  const heading=await mobile.locator('#bakery h2').boundingBox();
  const index=await mobile.locator('.index').boundingBox();
  assert(heading.y>=index.y+index.height);

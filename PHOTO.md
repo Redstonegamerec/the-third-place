@@ -14,3 +14,5 @@ Instrument Serif regular and italic and DM Sans regular are served locally from 
 The redesigned homepage uses two art-directed crops of the shared-table photograph. The landscape crop retains the foreground coffee service and communal tables. The portrait crop keeps the foreground cups and window seating together.
 
 The homepage refinement uses a wide interior crop and a separate landscape mobile crop that keeps the window seats in context. The smaller coffee-service image comes from the window-table photograph, and the shared-seat detail comes from the communal-table photograph.
+
+The counter feature uses a close-up of milk being poured into espresso, served in three local WebP sizes. [Original photograph on Unsplash](https://images.unsplash.com/photo-1541167760496-1628856ab772).

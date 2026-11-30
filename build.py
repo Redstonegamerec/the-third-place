@@ -65,11 +65,14 @@ hero = photo("cafe", "A cafetière and cups on a wooden table beside a leafy win
 home_picture = """<picture class="home-photo">
 <source media="(max-width: 599px)" srcset="/assets/home-mobile-480.webp 480w, /assets/home-mobile-800.webp 800w" sizes="100vw" width="800" height="690">
 <img src="/assets/home-wide-1440.webp" srcset="/assets/home-wide-800.webp 800w, /assets/home-wide-1440.webp 1440w" sizes="100vw" width="1440" height="684" alt="Daylight falls across wooden tables leading to the coffee counter at the back of the café." fetchpriority="high"></picture>"""
+drink_name, drink_detail, drink_price = items["Coffee"][0]
 page("/", "Specialty coffee & co-working in Dehradun", "Explore the coffee menu and find a quiet desk or shared table at The Third Place café concept in Dehradun.", f"""
 <section class="home"><p class="location">{escape(config["city"])}</p><h1>Coffee <em>&amp;</em> workroom</h1>
 <div class="home-meta"><p>Come for a flat white or book a desk for the afternoon.</p>{link('/menu/', 'View menu','button outline')}</div>{home_picture}</section>
-<section class="selection"><figure><img src="/assets/coffee-detail-760.webp" srcset="/assets/coffee-detail-400.webp 400w, /assets/coffee-detail-760.webp 760w" sizes="(max-width: 799px) 66vw, 34vw" width="760" height="570" loading="lazy" alt="A cafetière and cups on the window table."></figure>
-<div><h2>House selection</h2>{rows([items['Coffee'][0],items['Food'][0],items['Bakery'][0]])}{link('/menu/', 'Full menu','textlink')}</div></section>
+<section class="selection" aria-labelledby="counter-title">
+<figure><img src="/assets/flat-white-960.webp" srcset="/assets/flat-white-480.webp 480w, /assets/flat-white-960.webp 960w, /assets/flat-white-1280.webp 1280w" sizes="(min-width: 800px) 53vw, 94vw" width="960" height="720" loading="lazy" decoding="async" alt="Milk poured from a steel pitcher makes a white spiral on espresso in a ceramic cup."></figure>
+<div><p class="counter-label">At the counter</p><div class="featured-drink"><h2 id="counter-title">{drink_name}</h2><span class="drink-price">₹{drink_price}</span></div><p class="drink-detail">{drink_detail}</p>
+{rows([items['Food'][0],items['Bakery'][0]])}{link('/menu/', 'View full menu','textlink')}</div></section>
 <section class="work-note"><div><h2>A seat at the shared table</h2><p>Bring a laptop or a notebook. Conversation is welcome, with Wi-Fi and a power point at your seat.</p><p class="session-rate">Two hours · ₹180 per seat</p>
 <div class="actions">{link('/book/?seat=shared', 'Book a shared seat')}{link('/workroom/', 'Compare seats','textlink')}</div></div>
 <figure><img src="/assets/shared-seat-880.webp" srcset="/assets/shared-seat-480.webp 480w, /assets/shared-seat-880.webp 880w" sizes="(max-width:799px) 90vw, 45vw" width="880" height="484" loading="lazy" alt="Chairs drawn up to a long wooden table in the workroom."></figure></section>""")
