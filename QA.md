@@ -28,3 +28,11 @@ No physical-device, Safari, Firefox or screen-reader run was performed. Hosted r
 ## Expanded menu and motion
 
 Verified 27 menu items across five linked sections in Chrome. The menu heading used its entrance animation with standard motion enabled and had no animation under the reduced-motion setting. Following the Bakery link reached its section and triggered the section entrance with motion enabled. The full layout, navigation and booking checks passed again.
+
+## Contemporary redesign
+
+Inspected the previous home, menu, workroom, booking, visit, privacy and missing-page views in Chrome at 1440 × 900 and 375 × 812 before changing the source. Matching before and after homepage captures are in the submission/redesign folder beside the source.
+
+The repeated split hero, dominant italic headings and recurring printed-menu labels and rules were the main visual issues. The new home uses a wide seating photograph below the headline. Its mobile image is a separately encoded portrait crop. Other pages use a category index, a seating comparison or a booking summary according to the visitor's task.
+
+Repeated the full acceptance suite at 320, 375, 390, 768 and 1440 pixels. All routes fit, including mobile navigation and form-error states. Verified first-screen access to both primary tasks, desktop and mobile image selection, separation of dish names and prices, the favicon response and reduced-motion behaviour. Tested each link and the complete booking lifecycle, including duplicate rejection, expired sessions, storage failure, refresh and cancellation. Local HTTP 404, page titles, asset requests and console checks passed.

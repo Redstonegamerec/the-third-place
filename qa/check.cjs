@@ -113,11 +113,28 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  for(const motion of ['no-preference','reduce']) {
   await page.emulateMedia({reducedMotion:motion});
   await page.reload();
-  const animation=await page.locator('.pagehead').evaluate(el=>getComputedStyle(el).animationName);
-  assert.equal(animation,motion==='reduce'?'none':'settle-in');
+  assert.equal(await page.locator('.pagehead').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await page.setViewportSize({width:375,height:812});
+  await page.locator('.toggle').click();
+  const animation=await page.locator('#navigation').evaluate(el=>getComputedStyle(el).animationName);
+  assert.equal(animation,motion==='reduce'?'none':'open-panel');
+  await page.keyboard.press('Escape');
   await page.locator('.index a[href="#bakery"]').click();
   assert(await page.locator('#bakery').isVisible());
-  if (motion==='no-preference') await page.locator('#bakery.section-enter').waitFor();
+ }
+ for(const width of [320,375,390,768,1440]){
+  await page.setViewportSize({width,height:812});
+  await page.goto(url('/'));
+  const hero=page.locator('.home-photo img');
+  await hero.evaluate(img=>img.decode());
+  assert((await hero.evaluate(img=>img.currentSrc)).includes(width<600?'home-mobile':'home-wide'));
+  for(const action of [page.locator('.home-meta a'),page.locator('header .button')]) {
+   const box=await action.boundingBox();assert(box && box.y>=0 && box.y+box.height<=812);
+  }
+  const favicon=await page.request.get(await page.locator('link[rel=icon]').getAttribute('href').then(href=>url(href)));
+  assert.equal(favicon.status(),200);assert.match(await favicon.text(),/<svg/);
+  await page.goto(url('/menu/'));
+  assert(await page.locator('.rows li').evaluateAll(rows=>rows.every(row=>row.firstElementChild.getBoundingClientRect().right<=row.lastElementChild.getBoundingClientRect().left)));
  }
  const keyboardPage=await context.newPage();await keyboardPage.goto(url('/'));await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Skip to content');await keyboardPage.keyboard.press('Enter');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.id),'main');
  await keyboardPage.setViewportSize({width:320,height:800});await keyboardPage.goto(url('/'));await keyboardPage.locator('.toggle').focus();await keyboardPage.keyboard.press('Enter');await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Home');

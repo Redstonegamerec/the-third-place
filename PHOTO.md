@@ -10,3 +10,5 @@ The photographs illustrate the café concept. They depict reference interiors.
 Each image is served locally in three WebP widths under the [Unsplash License](https://unsplash.com/license).
 
 Instrument Serif regular and italic and DM Sans regular are served locally from Google Fonts distributions. The accompanying SIL Open Font License notices are in `dist/assets/`.
+
+The redesigned homepage uses two art-directed crops of the shared-table photograph. The landscape crop retains the foreground coffee service and communal tables. The portrait crop keeps the foreground cups and window seating together.

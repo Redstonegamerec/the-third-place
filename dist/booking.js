@@ -11,7 +11,7 @@ const requested = new URLSearchParams(location.search).get('seat');
 if (Object.hasOwn(seats,requested)) seat.value = requested;
 day.min = today();
 let records = [], pending = null, busy = false;
-function message(text) { notice.textContent = text; notice.focus(); }
+function message(text) { notice.classList.remove('confirmed'); notice.textContent = text; notice.focus(); }
 function element(tag,text) { const node=document.createElement(tag); node.textContent=text; return node; }
 function resetReview() {
   pending = null;
@@ -82,6 +82,7 @@ function fieldError(controls,text) {
     control.setAttribute('aria-invalid','true');
     control.setAttribute('aria-describedby','notice');
   }
+  notice.classList.remove('confirmed');
   notice.textContent=text;
   controls[0].focus();
 }
@@ -101,8 +102,16 @@ form.addEventListener('submit',async event => {
   if (missing.length) return fieldError(missing,'Choose a seat, date and session before reviewing.');
   if (!upcoming(selected.day,selected.time)) return message('This session has started. Choose a future session.');
   pending = {...selected,id:key(selected.seat,selected.day,selected.time)};
-  const summary=element('p',seats[selected.seat].name+' · '+selected.day+' · '+sessions[selected.time]+' IST');
-  const total=element('h3','Total ₹'+seats[selected.seat].price);
+  const summary=element('dl','');
+  summary.className='review-details';
+  for (const [label,value] of [
+    ['Seat',seats[selected.seat].name],
+    ['Date',selected.day],
+    ['Session',sessions[selected.time]+' IST'],
+    ['Total','₹'+seats[selected.seat].price],
+  ]) {
+    summary.append(element('dt',label),element('dd',value));
+  }
   const confirm=element('button','Confirm booking');
   confirm.className='button';
   const edit=element('button','Edit selection');
@@ -111,7 +120,7 @@ form.addEventListener('submit',async event => {
   const actions=element('div','');
   actions.className='review-actions';
   actions.append(confirm,edit);
-  review.replaceChildren(total,summary,actions);
+  review.replaceChildren(summary,actions);
   notice.textContent='';
   confirm.focus();
   confirm.addEventListener('click',async () => {
@@ -123,6 +132,7 @@ form.addEventListener('submit',async event => {
       if (!upcoming(record.day,record.time)) {message('This session has started. Choose another session.'); return;}
       await transaction('readwrite',store => store.add(record));
       message('Booking confirmed and saved on this device.');
+      notice.classList.add('confirmed');
     } catch (error) {
       message(error?.name==='ConstraintError'?'That seat is already booked for this session. Choose another.':'Booking could not be saved. Check browser storage and try again.');
     } finally {
