@@ -1,0 +1,12 @@
+# Photography and type
+
+The photographs illustrate the café concept. They depict reference interiors.
+
+| Use | Original asset |
+| --- | --- |
+| Home, window table with coffee service | [Unsplash photograph](https://images.unsplash.com/photo-1445116572660-236099ec97a0) |
+| Workroom, shared wooden café tables | [Unsplash photograph](https://images.unsplash.com/photo-1521017432531-fbd92d768814) |
+
+Each image is served locally in three WebP widths under the [Unsplash License](https://unsplash.com/license).
+
+Instrument Serif regular and italic and DM Sans regular are served locally from Google Fonts distributions. The accompanying SIL Open Font License notices are in `dist/assets/`.

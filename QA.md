@@ -1,0 +1,26 @@
+# College submission QA
+
+The baseline is preserved in `submission/first-working-version.zip` beside the source folder. It includes the runnable server, generated pages and original photographs, before the first browser pass and final font integration.
+
+## Critique log
+
+| Reproduction | Observed in the first version | Fix | Retest in Chrome |
+| --- | --- | --- | --- |
+| Submit an empty booking form and inspect the fields. | The message appeared, but no control exposed its invalid state. | Mark missing active fields with aria-invalid, associate the message and focus the first invalid control. | Missing fields now expose their invalid state. |
+| Follow Book a desk and inspect the main navigation. | The booking link had no current-page state. | Mark the booking link current and underline its label. | Booking exposes aria-current on its navigation link. |
+| Review a booking and return to the seat selector with the keyboard. | Review provided only a confirmation button. Returning to the fields required backtracking. | Add Edit selection, clear the stale review and focus Seat type. | Pressing Enter on Edit selection cleared the review and focused Seat type. |
+| Open booking before selecting a seat or date. | The session selector accepted focus even though its only option was an instruction. | Disable the selector until the prerequisites are present. | The initial selector is disabled and enables for a valid combination. |
+| Enter a past date and request a review. | The generic missing-fields message did not explain the date problem. | Validate the date first and explain how to correct it. | A past date now produces a date-specific message. |
+
+## Acceptance checks
+
+Tested in headless desktop Chrome against the included local HTTP server. The browser used the America/Los_Angeles time zone during booking tests to exercise the Asia/Kolkata conversion.
+
+- Measured document width on all seven pages at 320, 375, 390, 768 and 1440 CSS pixels. All 35 combinations fit. Repeated with expanded mobile navigation on all seven pages at the four narrow widths, and with a booking validation error at all five widths. Also tested the error and open menu together at the four mobile widths.
+- Followed every anchor on every page, including the wordmarks, primary actions, navigation, footer, menu sections and 404 recovery links. Verified both workroom seat choices carried through to booking.
+- Reviewed and confirmed a booking. A second tab with the same selection already in review was rejected. The booking survived refresh, its session was disabled, cancellation freed the slot and removal survived another refresh.
+- Advanced a simulated clock across the session start between review and confirmation. The past session was rejected. Injected a storage write failure and observed the error and empty saved-bookings list.
+- Checked first-tab skip navigation, Enter activation, focus transfer, mobile menu expanded state and Escape closure with focus restored. Inspected mobile and desktop home screenshots.
+- Checked unique titles and descriptions, local asset responses and browser errors. The local missing URL returned HTTP 404 with the branded page. The expected missing-document response is excluded from the console-error count.
+
+No physical-device, Safari, Firefox or screen-reader run was performed. Hosted response status is separate from the local-server checks above.

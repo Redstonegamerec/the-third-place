@@ -1,0 +1,1 @@
+{"name":"the-third-place","private":true,"scripts":{"dev":"node server.mjs","build":"python3 build.py"}}
