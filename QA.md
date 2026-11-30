@@ -48,3 +48,11 @@ Repeated the seven-page Chrome suite at five widths including 320px. It found no
 Compared full-page homepage captures at 390 × 844 and 1440 × 900. Seven 50px wheel inputs followed by a 900px input moved the hero scale from 1.035 through 1.01704 (mobile) or 1.02264 (desktop) to 1. The featured drink stayed fully opaque. The desk wipe finished, then stayed finished on leaving and re-entering the section. Reduced-motion emulation showed scale 1, an unclipped desk and instant anchor scrolling.
 
 The Chrome acceptance suite passed all 35 page/viewport combinations, including every page at 320px, mobile menu taps, Escape, keyboard navigation, menu category links, form errors, booking review and confirmation, duplicate rejection, persistence, cancellation, expired sessions and storage failures. No unexpected console errors or failed assets were observed. Fast/slow scroll and mobile input were emulated, with no physical phone, trackpad or Safari testing.
+
+## Launch menu and database
+
+Chrome passed 40 page-and-width combinations across 320, 375, 390, 768 and 1440 CSS pixels, with no horizontal overflow. Checked fast category switching, browser Back, sticky selector clearance, keyboard navigation, touch-emulated mobile navigation, reduced motion and the device-local booking lifecycle. Captured the menu at 390 and 1440 pixels.
+
+Ran the migration in an isolated PostgreSQL runtime using Supabase-shaped Auth and Storage tables. An owner changed an item's price and order and marked it sold out in the editor. A separate signed-out browser displayed the updated price and sold-out state. Verified long names, missing photos, size prices, variant availability and draft visibility. The anonymous API update was denied. Database checks also denied non-owner writes and hid draft categories, items, variants and photos. Publishing a draft in the editor made it visible after the guest refreshed.
+
+This integration test used a local HTTP adapter over PostgreSQL. Hosted Supabase Auth, PostgREST, Storage and the Vercel deployment still need account access and live verification.

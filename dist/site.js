@@ -15,13 +15,6 @@ document.addEventListener('keydown', event => {
 matchMedia('(min-width: 800px)').addEventListener('change', () => setMenu(false));
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
-const categoryIndex = document.querySelector('.index');
-if (categoryIndex && 'ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    document.documentElement.style.setProperty('--index-height', categoryIndex.offsetHeight + 'px');
-  }).observe(categoryIndex);
-}
-
 const frame = document.querySelector('.home-photo');
 if (frame) {
   const image = frame.querySelector('img');

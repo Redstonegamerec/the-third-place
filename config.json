@@ -1,7 +1,22 @@
 {
+  "name": "The Third Place",
   "city": "Dehradun, Uttarakhand",
   "streetAddress": "",
   "phone": "",
   "email": "",
-  "openingHours": ""
+  "openingHours": "",
+  "directionsUrl": "",
+  "booking": {
+    "mode": "demo",
+    "durationHours": 2,
+    "seats": {
+      "quiet": {"name": "Quiet desk", "price": 250},
+      "shared": {"name": "Shared table", "price": 180}
+    },
+    "sessions": {
+      "09:00": "09:00 to 11:00",
+      "12:00": "12:00 to 14:00",
+      "15:00": "15:00 to 17:00"
+    }
+  }
 }

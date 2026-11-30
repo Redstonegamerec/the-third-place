@@ -1,6 +1,5 @@
 'use strict';
-const seats = {quiet: {name:'Quiet desk', price:250}, shared: {name:'Shared table', price:180}};
-const sessions = {'09:00':'09:00 to 11:00','12:00':'12:00 to 14:00','15:00':'15:00 to 17:00'};
+const { seats, sessions } = JSON.parse(document.querySelector('#booking-settings').textContent);
 const form = document.querySelector('#booking');
 const seat = document.querySelector('#seat'), day = document.querySelector('#day'), slot = document.querySelector('#session');
 const review = document.querySelector('#review'), saved = document.querySelector('#saved'), notice = document.querySelector('#notice');

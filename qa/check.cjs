@@ -11,7 +11,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  page.on('console',msg=>{if(msg.type()==='error' && !(msg.location().url.endsWith('/missing-qa/') && msg.text().includes('404'))) errors.push(msg.text());});
  page.on('pageerror',err=>errors.push(String(err)));
  page.on('response',res=>{if(res.status()>=400 && res.request().resourceType()!=='document')failed.push(res.url());});
- const paths=['/','/menu/','/workroom/','/book/','/visit/','/privacy/','/missing-qa/'];
+ const paths=['/','/menu/','/workroom/','/book/','/visit/','/privacy/','/owner/','/missing-qa/'];
  function url(path){return base+path;}
  async function fits(label){const result=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);if(result[0]>result[1])unfit.push([label,...result]);}
  const titles=new Set(),descriptions=new Set();
@@ -46,7 +46,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
    }
   }
  }
- assert.equal(titles.size,7);assert.equal(descriptions.size,7);
+ assert.equal(titles.size,8);assert.equal(descriptions.size,8);
  for(const path of paths){
   await page.goto(url(path));
   const links=await page.locator('a').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
@@ -121,8 +121,12 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
   assert.equal(animation,'none');
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),motion==='reduce'?'auto':'smooth');
   await page.keyboard.press('Escape');
-  await page.locator('.index a[href="#bakery"]').click();
-  assert(await page.locator('#bakery').isVisible());
+  await page.locator('#menu-category').selectOption('food');
+  await page.locator('#menu-category').selectOption('bakery');
+  await page.waitForFunction(()=>location.hash==='#bakery' && document.querySelector('#menu-category').value==='bakery');
+  await page.goBack();
+  await page.waitForFunction(()=>location.hash==='#food');
+  assert(await page.locator('#food').isVisible());
  }
  for(const width of [320,375,390,768,1440]){
   await page.setViewportSize({width,height:812});
@@ -146,10 +150,11 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
   assert.equal(await mobile.locator('.toggle').getAttribute('aria-expanded'),expected);
  }
  await mobile.locator('.home-meta a').tap();
- await mobile.locator('.index a[href="#bakery"]').tap();
- await mobile.waitForFunction(()=>{const heading=document.querySelector('#bakery h2').getBoundingClientRect();return heading.top<innerHeight && heading.top>=document.querySelector('.index').getBoundingClientRect().bottom;});
+ await mobile.locator('#menu-category').tap();
+ await mobile.locator('#menu-category').selectOption('bakery');
+ await mobile.waitForFunction(()=>{const heading=document.querySelector('#bakery h2').getBoundingClientRect();return heading.top<innerHeight && heading.top>=document.querySelector('.category-dock').getBoundingClientRect().bottom;});
  const heading=await mobile.locator('#bakery h2').boundingBox();
- const index=await mobile.locator('.index').boundingBox();
+ const index=await mobile.locator('.category-dock').boundingBox();
  assert(heading.y>=index.y+index.height);
  await mobile.goto(url('/privacy/'));
  assert.match(await mobile.locator('main').innerText(),/IndexedDB/);
@@ -157,7 +162,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:4173';
  const keyboardPage=await context.newPage();await keyboardPage.goto(url('/'));await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Skip to content');await keyboardPage.keyboard.press('Enter');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.id),'main');
  await keyboardPage.setViewportSize({width:320,height:800});await keyboardPage.goto(url('/'));await keyboardPage.locator('.toggle').focus();await keyboardPage.keyboard.press('Enter');await keyboardPage.keyboard.press('Tab');assert.equal(await keyboardPage.evaluate(()=>document.activeElement.textContent),'Home');
  for(const width of [390,1440]){await page.setViewportSize({width,height:940});await page.goto(url('/'));await page.screenshot({path:'/private/tmp/third-place-'+width+'.png'});}
- console.log(JSON.stringify({layouts:35,openMenus:28,errorLayouts:5,issues,unfit,failed:[...new Set(failed)],errors},null,2));
+ console.log(JSON.stringify({layouts:paths.length*5,openMenus:paths.length*4,errorLayouts:5,issues,unfit,failed:[...new Set(failed)],errors},null,2));
  assert.deepEqual(issues,[]);assert.deepEqual(unfit,[]);assert.deepEqual(failed,[]);assert.deepEqual(errors,[]);
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
